@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+{% extends 'index.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="card-body">
+<!--                    <h4 class="card-title">Category Details</h4>-->
+<!--                    <p class="card-description"> Add New categories  </p>-->
+                    <form class="forms-sample" method="post" action="{% url 'update_product' pro_id=data.id %}" enctype="multipart/form-data">
+                      {% csrf_token %}
+<!--                      <div class="form-group">-->
+<!--                        <label> Category Name</label>-->
+<!--                        <input type="text" class="form-control" placeholder=" Category Name" name="category_name">-->
+<!--                      </div>-->
+                        <select class="form-control form-control-lg" id="exampleFormControlSelect1" name="category_name">
+                        <option>{{data.Category_Name}}</option>
+                            {% for i in categories %}
+                        <option>{{i.Category_Name}}</option>
+                            {% endfor %}
+<!--                        <option>3</option>-->
+<!--                        <option>4</option>-->
+<!--                        <option>5</option>-->
+                      </select>
+                      <div class="form-group">
+                        <label>Product Name  </label>
+                        <input type="text" class="form-control" placeholder="Product Name" name="product_name" value="{{data.Product_Name}}">
+                      </div>
+                      <div class="form-group">
+                        <label>Price</label>
+                        <input type="text" class="form-control" placeholder="Price" name="price" value="{{data.Price}}">
+                      </div>
+<!--                      <div class="form-group">-->
+<!--                        <label for="exampleSelectGender">Gender</label>-->
+<!--                        <select class="form-control" id="exampleSelectGender">-->
+<!--                          <option>Male</option>-->
+<!--                          <option>Female</option>-->
+<!--                        </select>-->
+<!--                      </div>-->
+                      <div class="form-group">
+                        <label>File upload</label>
+                        <input type="file" class="form-control" placeholder="Image" name="image">
+                          <img src="{{data.Image.url}}">
+<!--                        <div class="input-group col-xs-12">-->
+<!--                          <input type="text" placeholder="Upload Image">-->
+<!--                          <span class="input-group-append">-->
+<!--                            <button class="file-upload-browse btn btn-primary" type="button">Upload</button>-->
+<!--                          </span>-->
+<!--                        </div>-->
+                      </div>
+<!--                      <div class="form-group">-->
+<!--                        <label for="exampleInputCity1">City</label>-->
+<!--                        <input type="text" class="form-control" id="exampleInputCity1" placeholder="Location">-->
+<!--                      </div>-->
+                      <div class="form-group">
+                        <label>Description</label>
+                        <textarea class="form-control" rows="4" name="description">{{data.Description}}</textarea>
+                      </div>
+                      <button type="submit" class="btn btn-primary mr-2">Submit</button>
+<!--                      <button class="btn btn-dark">Cancel</button>-->
+                    </form>
+                  </div>
+</body>
+</html>
+{% endblock %}
